@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>North Pole Delivery Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(#b3e5fc, #ffffff);
+      min-height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .snowflake {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      user-select: none;
+      pointer-events: none;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+    .container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .card {
+      background: white;
+      padding: 32px;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    h1 {
+      font-size: 1.9rem;
+      margin-bottom: 8px;
+    }
+    p {
+      color: #555;
+      margin: 6px 0 12px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+      margin-top: 12px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 16px;
+      background: #d32f2f;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      font-size: 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+    button.secondary {
+      background: #2e7d32;
+    }
+    button:hover { opacity: 0.9; }
+
+    .success {
+      margin-top: 18px;
+      background: #e8f5e9;
+      color: #1b5e20;
+      padding: 16px;
+      border-radius: 14px;
+      display: none;
+    }
+
+    .progress-wrapper {
+      margin-top: 18px;
+      display: none;
+    }
+    .progress-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-bottom: 6px;
+      color: #555;
+    }
+    .progress-bar {
+      background: #ddd;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 18px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #66bb6a, #2e7d32);
+      transition: width 1s ease-in-out;
+    }
+
+    .delivery-status {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #2e7d32;
+      display: none;
+    }
+
+    .signature {
+      margin-top: 14px;
+      font-family: 'Brush Script MT', cursive;
+      font-size: 1.6rem;
+    }
+    .footer {
+      margin-top: 14px;
+      font-size: 0.85rem;
+      color: #777;
+    }
+    @media print {
+      body { background: white; }
+      .snowflake, button.secondary { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<script>
+  for (let i = 0; i < 30; i++) {
+    const flake = document.createElement('div');
+    flake.className = 'snowflake';
+    flake.innerHTML = '❄️';
+    flake.style.left = Math.random() * 100 + 'vw';
+    flake.style.animationDuration = 5 + Math.random() * 5 + 's';
+    flake.style.fontSize = 12 + Math.random() * 18 + 'px';
+    document.body.appendChild(flake);
+  }
+</script>
+
+<div class="container">
+  <div class="card">
+    <h1>North Pole Delivery Tracker</h1>
+    <p>Hello <strong>Everleigh</strong>! 🎄</p>
+    <p>Enter your tracking code to check your delivery status.</p>
+
+    <input id="nameInput" type="text" value="Everleigh" />
+    <input id="trackingInput" type="text" placeholder="Enter Tracking Number" />
+
+    <button onclick="submitTracking()">Check Delivery Status 🎅</button>
+    <button class="secondary" onclick="window.print()">Print Delivery Update 🖨️</button>
+
+    <div id="successMessage" class="success"></div>
+
+    <div id="progressWrapper" class="progress-wrapper">
+      <div class="progress-labels">
+        <span>North Pole</span>
+        <span>Out for Delivery</span>
+        <span>Delivered</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div id="deliveryStatus" class="delivery-status">
+        Delivery Status: Out for Delivery 🛷
+      </div>
+    </div>
+
+    <div class="footer">
+      Official North Pole Logistics Portal ❄️<br />
+      Single-file website (GitHub Pages & Netlify ready)
+    </div>
+  </div>
+</div>
+
+<script>
+  function submitTracking() {
+    const name = document.getElementById('nameInput').value.trim() || 'Friend';
+    const input = document.getElementById('trackingInput').value.trim();
+    const message = document.getElementById('successMessage');
+    const progress = document.getElementById('progressWrapper');
+    const fill = document.getElementById('progressFill');
+    const status = document.getElementById('deliveryStatus');
+
+    if (!input) {
+      alert('Please enter your tracking number first!');
+      return;
+    }
+
+    message.innerHTML = `
+      🎄 <strong>Delivery Confirmed!</strong> 🎄<br><br>
+      Hello <strong>${name}</strong>!<br><br>
+      Tracking Code <strong>${input}</strong> has been verified by North Pole Logistics ❄️<br><br>
+      Your package is officially <strong>on its way</strong> and scheduled for
+      <strong>delivery tonight</strong>! ✨<br><br>
+      <div class="signature">— Santa Claus 🎅</div>
+    `;
+
+    message.style.display = 'block';
+    progress.style.display = 'block';
+    fill.style.width = '70%';
+    status.style.display = 'block';
+
+    document.getElementById('trackingInput').value = '';
+  }
+</script>
+
+</body>
+</html>
